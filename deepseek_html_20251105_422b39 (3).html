@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>探索面积为16cm²的长方形 - 数学教学工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1600px;
+            height: 95vh;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        /* 左侧控制面板 */
+        .control-panel {
+            width: 380px;
+            padding: 25px;
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            border-right: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+        
+        .app-title {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #007bff;
+        }
+        
+        .app-title h1 {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .app-title p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .input-section {
+            margin-bottom: 25px;
+            flex-shrink: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .input-section h2 {
+            color: #2c3e50;
+            margin-bottom: 18px;
+            font-size: 18px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .input-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fafbfc;
+        }
+        
+        input:focus {
+            border-color: #4dabf7;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.1);
+            background: white;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0,123,255,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,123,255,0.3);
+        }
+        
+        /* 记录表格 */
+        .record-table {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .record-table h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 18px;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .table-container {
+            flex: 1;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            overflow: auto;
+            min-height: 200px;
+            max-height: 300px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        
+        th {
+            background: linear-gradient(to bottom, #007bff, #0056b3);
+            color: white;
+            padding: 10px 5px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        
+        td {
+            border: 1px solid #e9ecef;
+            padding: 10px 5px;
+            text-align: center;
+            background: white;
+            font-size: 13px;
+            word-wrap: break-word;
+        }
+        
+        tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+        
+        .delete-btn {
+            background: #e74c3c;
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(231, 76, 60, 0.2);
+        }
+        
+        .delete-btn:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* 中间画布区域 */
+        .canvas-area {
+            flex: 1;
+            padding: 25px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            overflow: hidden;
+        }
+        
+        .canvas-header {
+            text-align: center;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+        
+        .canvas-header h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .canvas-header p {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            min-height: 0;
+        }
+        
+        .grid-section {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .grid-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .grid-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            background: white;
+            border: 2px solid #2c3e50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+            overflow: visible;
+            touch-action: none;
+        }
+        
+        .grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(#d1d8e0 1px, transparent 1px),
+                linear-gradient(90deg, #d1d8e0 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: -0.5px -0.5px;
+        }
+        
+        .rectangle {
+            position: absolute;
+            border: 2px solid;
+            background-color: rgba(74, 134, 232, 0.2);
+            transition: all 0.1s ease-out;
+            cursor: move;
+            user-select: none;
+            transform-origin: center;
+            will-change: transform;
+            backface-visibility: hidden;
+            perspective: 1000px;
+            transform: translateZ(0);
+        }
+        
+        .rectangle:hover {
+            transform: scale(1.02) translateZ(0);
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+        
+        .rectangle.selected {
+            z-index: 100;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.7);
+        }
+        
+        .length-label, .width-label {
+            position: absolute;
+            font-size: 12px;
+            font-weight: bold;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(0,0,0,0.1);
+            z-index: 5;
+            pointer-events: none;
+            will-change: transform;
+            transform-origin: center;
+        }
+        
+        .length-label {
+            white-space: nowrap;
+        }
+        
+        .width-label {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        
+        .coordinate-label {
+            position: absolute;
+            font-size: 10px;
+            color: #7f8c8d;
+            font-weight: bold;
+        }
+        
+        .instructions-section {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .instructions {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #e1e5e9;
+            overflow-y: auto;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 16px;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .instructions-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .instruction-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .instruction-item:hover {
+            background: #e9ecef;
+            transform: translateX(3px);
+        }
+        
+        .instruction-icon {
+            width: 20px;
+            height: 20px;
+            background: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+        
+        .instruction-text {
+            flex: 1;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #495057;
+        }
+        
+        .stats {
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            background: #e7f3ff;
+            border-radius: 8px;
+            border: 1px solid #b3d9ff;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .rotate-handle {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: #007bff;
+            border-radius: 50%;
+            top: -13px;
+            right: -13px;
+            cursor: grab;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+            transition: all 0.2s;
+            will-change: transform;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            touch-action: none;
+        }
+        
+        .rotate-handle:hover {
+            background: #0056b3;
+            transform: scale(1.15) translateZ(0);
+        }
+        
+        .rotate-handle:active {
+            cursor: grabbing;
+            transform: scale(1.1) translateZ(0);
+        }
+        
+        .rotation-indicator {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 11px;
+            color: #7f8c8d;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3px 6px;
+            border-radius: 4px;
+            pointer-events: none;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .feature-highlight {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px;
+            background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            flex: 1;
+            font-size: 11px;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧控制面板 -->
+        <div class="control-panel">
+            <div class="app-title">
+                <h1>长方形探索实验室</h1>
+                <p>发现面积为16cm²的长方形奥秘</p>
+            </div>
+            
+            <div class="input-section">
+                <h2>创建新长方形</h2>
+                <div class="input-group">
+                    <label for="length">长 (cm)：</label>
+                    <input type="number" id="length" min="1" max="16" placeholder="输入长度">
+                </div>
+                <div class="input-group">
+                    <label for="width">宽 (cm)：</label>
+                    <input type="number" id="width" min="1" max="16" placeholder="输入宽度">
+                </div>
+                <button id="drawBtn">绘制长方形</button>
+            </div>
+            
+            <div class="record-table">
+                <h3>已绘制的长方形</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%">序号</th>
+                                <th style="width: 20%">长(cm)</th>
+                                <th style="width: 20%">宽(cm)</th>
+                                <th style="width: 20%">面积</th>
+                                <th style="width: 20%">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 中间画布区域 -->
+        <div class="canvas-area">
+            <div class="canvas-header">
+                <h2>方格图展示区</h2>
+                <p>每个小方格代表1平方厘米 | 拖动旋转图标可手动旋转长方形</p>
+            </div>
+            
+            <div class="main-content">
+                <!-- 左侧方格图 -->
+                <div class="grid-section">
+                    <div class="grid-wrapper">
+                        <div class="grid-container">
+                            <div class="grid"></div>
+                            <!-- 长方形将动态添加到这里 -->
+                        </div>
+                    </div>
+                    
+                    <div class="stats">
+                        <p>已发现 <strong id="count">0</strong> 个不同的长方形 | 总面积: <strong id="totalArea">0</strong> cm²</p>
+                        <div id="warningMessage" class="warning" style="display: none;">
+                            空间有限，图形排列较紧凑
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧操作说明 -->
+                <div class="instructions-section">
+                    <div class="instructions">
+                        <h3>操作指南</h3>
+                        <div class="instructions-content">
+                            <div class="instruction-item">
+                                <div class="instruction-icon">1</div>
+                                <div class="instruction-text">
+                                    <strong>创建长方形</strong> - 输入长和宽（乘积必须为16），点击"绘制长方形"
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <div class="instruction-icon">2</div>
+                                <div class="instruction-text">
+                                    <strong>移动长方形</strong> - 点击并拖动长方形可以移动其位置，释放后会自动吸附到网格
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <div class="instruction-icon">3</div>
+                                <div class="instruction-text">
+                                    <strong>旋转长方形</strong> - 拖动右上角的蓝色旋转图标可以手动旋转
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <div class="instruction-icon">4</div>
+                                <div class="instruction-text">
+                                    <strong>重叠对比</strong> - 旋转后的图形可以移动到其他图形上方进行对比
+                                </div>
+                            </div>
+                            
+                            <div class="instruction-item">
+                                <div class="instruction-icon">5</div>
+                                <div class="instruction-text">
+                                    <strong>删除长方形</strong> - 在左侧表格中点击"删除"按钮可以移除长方形
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-highlight">
+                            <div class="feature-icon">!</div>
+                            <div class="feature-text">
+                                <strong>教学提示：</strong> 尝试创建不同长宽组合的长方形，旋转它们观察形状变化，理解面积不变但周长可能不同的概念。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class RectangleDrawer {
+            constructor() {
+                this.rectangles = [];
+                this.counter = 1;
+                this.gridSize = 20;
+                this.maxGrid = 25;
+                this.usedPositions = new Set();
+                this.warningShown = false;
+                this.selectedRect = null;
+                this.dragging = false;
+                this.rotating = false;
+                this.dragOffsetX = 0;
+                this.dragOffsetY = 0;
+                this.zIndexCounter = 10;
+                this.animationFrameId = null;
+                this.init();
+            }
+            
+            init() {
+                this.drawBtn = document.getElementById('drawBtn');
+                this.lengthInput = document.getElementById('length');
+                this.widthInput = document.getElementById('width');
+                this.recordBody = document.getElementById('recordBody');
+                this.gridContainer = document.querySelector('.grid-container');
+                this.countElement = document.getElementById('count');
+                this.totalAreaElement = document.getElementById('totalArea');
+                this.warningMessage = document.getElementById('warningMessage');
+                
+                this.drawBtn.addEventListener('click', () => this.drawRectangle());
+                
+                [this.lengthInput, this.widthInput].forEach(input => {
+                    input.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') this.drawRectangle();
+                    });
+                });
+                
+                // 添加网格点击事件以取消选择
+                this.gridContainer.addEventListener('mousedown', (e) => {
+                    if (e.target === this.gridContainer || e.target.classList.contains('grid')) {
+                        this.clearSelection();
+                    }
+                });
+                
+                this.renderGridLabels();
+                this.updateStats();
+            }
+            
+            drawRectangle() {
+                const length = parseInt(this.lengthInput.value);
+                const width = parseInt(this.widthInput.value);
+                
+                if (!this.validateInput(length, width)) {
+                    return;
+                }
+                
+                // 计算位置 - 确保不在最左侧和最顶部生成
+                const position = this.calculateSmartPosition(length, width);
+                if (!position) {
+                    alert('空间不足，无法添加更多长方形！');
+                    return;
+                }
+                
+                this.createRectangle(length, width, position);
+                this.addToRecordTable(length, width);
+                
+                this.lengthInput.value = '';
+                this.widthInput.value = '';
+                this.lengthInput.focus();
+                this.updateStats();
+            }
+            
+            validateInput(length, width) {
+                if (!length || !width || length <= 0 || width <= 0) {
+                    alert('请输入有效的长和宽（正整数）');
+                    return false;
+                }
+                
+                if (length * width !== 16) {
+                    alert('长×宽必须等于16cm²！');
+                    return false;
+                }
+                
+                if (length > this.maxGrid || width > this.maxGrid) {
+                    alert(`长和宽不能超过${this.maxGrid}cm`);
+                    return false;
+                }
+                
+                const exists = this.rectangles.some(rect => 
+                    rect.length === length && rect.width === width
+                );
+                
+                if (exists) {
+                    alert('该长方形已经绘制过了！');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            calculateSmartPosition(length, width) {
+                // 改进的智能布局算法 - 增加间隔距离
+                for (let row = 3; row <= this.maxGrid - width - 2; row++) {
+                    for (let col = 3; col <= this.maxGrid - length - 2; col++) {
+                        if (this.canPlaceRectangle(col, row, length, width)) {
+                            this.markPosition(col, row, length, width);
+                            return { row, col };
+                        }
+                    }
+                }
+                
+                // 如果标准放置失败，尝试紧凑放置
+                this.warningShown = true;
+                this.warningMessage.style.display = 'block';
+                
+                for (let row = 2; row <= this.maxGrid - width; row++) {
+                    for (let col = 2; col <= this.maxGrid - length; col++) {
+                        if (this.canPlaceRectangleCompact(col, row, length, width)) {
+                            this.markPosition(col, row, length, width);
+                            return { row, col };
+                        }
+                    }
+                }
+                
+                return null;
+            }
+            
+            canPlaceRectangle(col, row, length, width) {
+                // 检查区域是否可用（增加间隔到2格）
+                for (let i = Math.max(0, row - 2); i < Math.min(this.maxGrid, row + width + 2); i++) {
+                    for (let j = Math.max(0, col - 2); j < Math.min(this.maxGrid, col + length + 2); j++) {
+                        if (this.usedPositions.has(`${j},${i}`)) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            }
+            
+            canPlaceRectangleCompact(col, row, length, width) {
+                // 紧凑模式 - 只检查目标区域本身
+                for (let i = row; i < row + width; i++) {
+                    for (let j = col; j < col + length; j++) {
+                        if (this.usedPositions.has(`${j},${i}`)) {
+                            return false;
+                        }
+                    }
+                }
+                return true;
+            }
+            
+            markPosition(col, row, length, width) {
+                for (let i = row; i < row + width; i++) {
+                    for (let j = col; j < col + length; j++) {
+                        this.usedPositions.add(`${j},${i}`);
+                    }
+                }
+            }
+            
+            createRectangle(length, width, position) {
+                const rectId = `rect-${this.counter}`;
+                const rectangle = {
+                    id: rectId,
+                    length,
+                    width,
+                    position,
+                    element: null,
+                    rotation: 0,
+                    translateX: 0,
+                    translateY: 0,
+                    isDragging: false,
+                    isRotating: false,
+                    lengthLabel: null,
+                    widthLabel: null,
+                    rotateHandle: null,
+                    rotationIndicator: null,
+                    zIndex: this.zIndexCounter++
+                };
+                
+                const rectElement = document.createElement('div');
+                rectElement.className = 'rectangle';
+                rectElement.id = rectId;
+                
+                // 使用transform而不是top/left来定位，提高性能
+                const translateX = position.col * this.gridSize;
+                const translateY = position.row * this.gridSize;
+                const rectWidth = length * this.gridSize;
+                const rectHeight = width * this.gridSize;
+                
+                rectElement.style.width = `${rectWidth}px`;
+                rectElement.style.height = `${rectHeight}px`;
+                rectElement.style.zIndex = rectangle.zIndex;
+                rectElement.style.transform = `translate(${translateX}px, ${translateY}px) rotate(0deg) translateZ(0)`;
+                
+                rectangle.translateX = translateX;
+                rectangle.translateY = translateY;
+                
+                // 颜色方案
+                const colors = [
+                    'rgba(74, 134, 232, 0.25)', 'rgba(102, 51, 153, 0.25)',
+                    'rgba(220, 53, 69, 0.25)', 'rgba(40, 167, 69, 0.25)',
+                    'rgba(253, 126, 20, 0.25)', 'rgba(111, 66, 193, 0.25)'
+                ];
+                const borderColors = [
+                    '#4a86e8', '#663399', '#dc3545', '#28a745', 
+                    '#fd7e14', '#6f42c1'
+                ];
+                
+                const colorIndex = (this.counter - 1) % colors.length;
+                rectElement.style.backgroundColor = colors[colorIndex];
+                rectElement.style.borderColor = borderColors[colorIndex];
+                
+                // 添加标注
+                const lengthLabel = document.createElement('div');
+                lengthLabel.className = 'length-label';
+                lengthLabel.textContent = `${length}cm`;
+                rectElement.appendChild(lengthLabel);
+                rectangle.lengthLabel = lengthLabel;
+                
+                const widthLabel = document.createElement('div');
+                widthLabel.className = 'width-label';
+                widthLabel.textContent = `${width}cm`;
+                rectElement.appendChild(widthLabel);
+                rectangle.widthLabel = widthLabel;
+                
+                // 添加旋转控制点
+                const rotateHandle = document.createElement('div');
+                rotateHandle.className = 'rotate-handle';
+                rotateHandle.innerHTML = '↻';
+                rotateHandle.title = '拖动旋转';
+                rectElement.appendChild(rotateHandle);
+                rectangle.rotateHandle = rotateHandle;
+                
+                // 添加旋转角度指示器
+                const rotationIndicator = document.createElement('div');
+                rotationIndicator.className = 'rotation-indicator';
+                rotationIndicator.textContent = '0°';
+                rectElement.appendChild(rotationIndicator);
+                rectangle.rotationIndicator = rotationIndicator;
+                
+                // 添加拖拽事件
+                this.addDragEvents(rectElement, rectangle);
+                
+                // 添加旋转事件
+                this.addRotateEvents(rotateHandle, rectangle);
+                
+                this.gridContainer.appendChild(rectElement);
+                rectangle.element = rectElement;
+                this.rectangles.push(rectangle);
+                this.counter++;
+                
+                // 初始化标签位置
+                this.updateLabelPositions(rectangle);
+                
+                return rectangle;
+            }
+            
+            addDragEvents(element, rectangle) {
+                // 使用pointer事件代替mouse事件，支持更多输入设备
+                element.addEventListener('pointerdown', (e) => {
+                    if (e.target.classList.contains('rotate-handle')) return;
+                    
+                    this.selectRectangle(rectangle.id);
+                    
+                    this.dragging = true;
+                    rectangle.isDragging = true;
+                    
+                    // 捕获指针，防止鼠标离开元素时失去跟踪
+                    element.setPointerCapture(e.pointerId);
+                    
+                    const rect = element.getBoundingClientRect();
+                    this.dragOffsetX = e.clientX - rect.left;
+                    this.dragOffsetY = e.clientY - rect.top;
+                    
+                    // 使用命名函数，便于移除事件监听
+                    const handlePointerMove = (e) => this.handleDragMove(e, rectangle);
+                    const handlePointerUp = (e) => {
+                        this.dragging = false;
+                        rectangle.isDragging = false;
+                        element.releasePointerCapture(e.pointerId);
+                        document.removeEventListener('pointermove', handlePointerMove);
+                        document.removeEventListener('pointerup', handlePointerUp);
+                        
+                        // 取消任何未完成的动画帧
+                        if (this.animationFrameId) {
+                            cancelAnimationFrame(this.animationFrameId);
+                            this.animationFrameId = null;
+                        }
+                        
+                        // 移动完成后自动吸附到网格
+                        this.snapToGrid(rectangle);
+                    };
+                    
+                    document.addEventListener('pointermove', handlePointerMove);
+                    document.addEventListener('pointerup', handlePointerUp);
+                    
+                    e.preventDefault();
+                });
+            }
+            
+            handleDragMove(e, rectangle) {
+                if (!this.dragging || !rectangle.isDragging) return;
+                
+                // 使用requestAnimationFrame确保流畅移动
+                if (this.animationFrameId) {
+                    cancelAnimationFrame(this.animationFrameId);
+                }
+                
+                this.animationFrameId = requestAnimationFrame(() => {
+                    const containerRect = this.gridContainer.getBoundingClientRect();
+                    
+                    // 计算新位置
+                    let newTranslateX = e.clientX - containerRect.left - this.dragOffsetX;
+                    let newTranslateY = e.clientY - containerRect.top - this.dragOffsetY;
+                    
+                    // 边界限制
+                    const rectWidth = rectangle.length * this.gridSize;
+                    const rectHeight = rectangle.width * this.gridSize;
+                    
+                    newTranslateX = Math.max(0, Math.min(newTranslateX, containerRect.width - rectWidth));
+                    newTranslateY = Math.max(0, Math.min(newTranslateY, containerRect.height - rectHeight));
+                    
+                    // 更新位置
+                    rectangle.translateX = newTranslateX;
+                    rectangle.translateY = newTranslateY;
+                    
+                    // 更新元素变换
+                    this.updateElementTransform(rectangle);
+                    
+                    // 移除位置标记，因为现在可以自由移动和重叠
+                    this.unmarkPosition(rectangle.position.col, rectangle.position.row, rectangle.length, rectangle.width);
+                    
+                    // 更新位置记录
+                    rectangle.position.col = Math.round(newTranslateX / this.gridSize);
+                    rectangle.position.row = Math.round(newTranslateY / this.gridSize);
+                    
+                    this.animationFrameId = null;
+                });
+            }
+            
+            // 自动吸附到网格 - 关键优化：确保边缘紧贴网格边线
+            snapToGrid(rectangle) {
+                // 移除之前的位置标记
+                this.unmarkPosition(rectangle.position.col, rectangle.position.row, rectangle.length, rectangle.width);
+                
+                // 计算旋转后的实际尺寸
+                const isRotated90or270 = Math.abs(rectangle.rotation % 180) === 90;
+                const visualLength = isRotated90or270 ? rectangle.width : rectangle.length;
+                const visualWidth = isRotated90or270 ? rectangle.length : rectangle.width;
+                
+                // 关键优化：直接计算左上角坐标，确保边缘紧贴网格边线
+                let snappedX = Math.round(rectangle.translateX / this.gridSize) * this.gridSize;
+                let snappedY = Math.round(rectangle.translateY / this.gridSize) * this.gridSize;
+                
+                // 边界检查，确保不会超出网格
+                const rectWidth = visualLength * this.gridSize;
+                const rectHeight = visualWidth * this.gridSize;
+                const containerWidth = this.gridContainer.offsetWidth;
+                const containerHeight = this.gridContainer.offsetHeight;
+                
+                snappedX = Math.max(0, Math.min(snappedX, containerWidth - rectWidth));
+                snappedY = Math.max(0, Math.min(snappedY, containerHeight - rectHeight));
+                
+                // 更新位置
+                rectangle.translateX = snappedX;
+                rectangle.translateY = snappedY;
+                
+                // 更新位置记录
+                rectangle.position.col = snappedX / this.gridSize;
+                rectangle.position.row = snappedY / this.gridSize;
+                
+                // 更新元素变换
+                this.updateElementTransform(rectangle);
+                
+                // 更新标签位置
+                this.updateLabelPositions(rectangle);
+                
+                // 重新标记位置
+                this.markPosition(rectangle.position.col, rectangle.position.row, rectangle.length, rectangle.width);
+            }
+            
+            addRotateEvents(rotateHandle, rectangle) {
+                rotateHandle.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation(); // 防止触发拖拽
+                    
+                    this.rotating = true;
+                    rectangle.isRotating = true;
+                    
+                    // 捕获指针
+                    rotateHandle.setPointerCapture(e.pointerId);
+                    
+                    const rect = rectangle.element.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    
+                    // 初始角度
+                    const startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180 / Math.PI;
+                    const initialRotation = rectangle.rotation;
+                    
+                    // 使用命名函数，便于移除事件监听
+                    const handlePointerMove = (e) => {
+                        if (!this.rotating) return;
+                        
+                        // 使用requestAnimationFrame确保流畅旋转
+                        if (this.animationFrameId) {
+                            cancelAnimationFrame(this.animationFrameId);
+                        }
+                        
+                        this.animationFrameId = requestAnimationFrame(() => {
+                            // 计算新角度
+                            const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180 / Math.PI;
+                            let newRotation = initialRotation + (currentAngle - startAngle);
+                            
+                            // 对所有长方形进行角度吸附，提高用户体验
+                            // 自动吸附到最近的15度倍数
+                            newRotation = Math.round(newRotation / 15) * 15;
+                            
+                            // 对特殊长方形（1x16和16x1）进行更严格的吸附
+                            if ((rectangle.length === 1 && rectangle.width === 16) || 
+                                (rectangle.length === 16 && rectangle.width === 1)) {
+                                // 自动吸附到最近的90度倍数
+                                newRotation = Math.round(newRotation / 90) * 90;
+                            }
+                            
+                            rectangle.rotation = newRotation;
+                            
+                            // 更新元素变换
+                            this.updateElementTransform(rectangle);
+                            
+                            // 更新旋转指示器
+                            rectangle.rotationIndicator.textContent = `${Math.round(rectangle.rotation)}°`;
+                            
+                            // 更新标签位置
+                            this.updateLabelPositions(rectangle);
+                            
+                            this.animationFrameId = null;
+                        });
+                    };
+                    
+                    const handlePointerUp = (e) => {
+                        this.rotating = false;
+                        rectangle.isRotating = false;
+                        rotateHandle.releasePointerCapture(e.pointerId);
+                        document.removeEventListener('pointermove', handlePointerMove);
+                        document.removeEventListener('pointerup', handlePointerUp);
+                        
+                        // 取消任何未完成的动画帧
+                        if (this.animationFrameId) {
+                            cancelAnimationFrame(this.animationFrameId);
+                            this.animationFrameId = null;
+                        }
+                        
+                        // 旋转后重新计算位置，确保边缘贴合网格
+                        this.snapRectangleAfterRotation(rectangle);
+                    };
+                    
+                    document.addEventListener('pointermove', handlePointerMove);
+                    document.addEventListener('pointerup', handlePointerUp);
+                    
+                    e.preventDefault();
+                });
+            }
+            
+            // 专门处理旋转后的网格吸附 - 关键优化：确保边缘紧贴网格边线
+            snapRectangleAfterRotation(rectangle) {
+                // 移除之前的位置标记
+                this.unmarkPosition(rectangle.position.col, rectangle.position.row, rectangle.length, rectangle.width);
+                
+                // 计算旋转后的实际尺寸
+                const isRotated90or270 = Math.abs(rectangle.rotation % 180) === 90;
+                const visualLength = isRotated90or270 ? rectangle.width : rectangle.length;
+                const visualWidth = isRotated90or270 ? rectangle.length : rectangle.width;
+                
+                // 关键优化：直接计算左上角坐标，确保边缘紧贴网格边线
+                let snappedX = Math.round(rectangle.translateX / this.gridSize) * this.gridSize;
+                let snappedY = Math.round(rectangle.translateY / this.gridSize) * this.gridSize;
+                
+                // 边界检查
+                const containerWidth = this.gridContainer.offsetWidth;
+                const containerHeight = this.gridContainer.offsetHeight;
+                
+                snappedX = Math.max(0, Math.min(snappedX, containerWidth - visualLength * this.gridSize));
+                snappedY = Math.max(0, Math.min(snappedY, containerHeight - visualWidth * this.gridSize));
+                
+                // 更新位置
+                rectangle.translateX = snappedX;
+                rectangle.translateY = snappedY;
+                
+                // 更新位置记录
+                rectangle.position.col = snappedX / this.gridSize;
+                rectangle.position.row = snappedY / this.gridSize;
+                
+                // 更新元素变换
+                this.updateElementTransform(rectangle);
+                
+                // 更新标签位置
+                this.updateLabelPositions(rectangle);
+                
+                // 重新标记位置
+                this.markPosition(rectangle.position.col, rectangle.position.row, rectangle.length, rectangle.width);
+            }
+            
+            // 统一更新元素变换的方法
+            updateElementTransform(rectangle) {
+                rectangle.element.style.transform = 
+                    `translate(${rectangle.translateX}px, ${rectangle.translateY}px) rotate(${rectangle.rotation}deg) translateZ(0)`;
+            }
+            
+            updateLabelPositions(rectangle) {
+                const rectWidth = rectangle.length * this.gridSize;
+                const rectHeight = rectangle.width * this.gridSize;
+                const rotation = rectangle.rotation;
+                
+                // 计算标签距离边的距离
+                const labelOffset = 15; // 标签距离边的距离
+                
+                // 计算旋转后的标签位置
+                const angleRad = rotation * Math.PI / 180;
+                
+                // 长度标签（底部中间）
+                const lengthLabelX = rectWidth / 2;
+                const lengthLabelY = rectHeight + labelOffset;
+                
+                // 宽度标签（左侧中间）
+                const widthLabelX = -labelOffset;
+                const widthLabelY = rectHeight / 2;
+                
+                // 更新长度标签位置
+                rectangle.lengthLabel.style.left = `${lengthLabelX}px`;
+                rectangle.lengthLabel.style.top = `${lengthLabelY}px`;
+                rectangle.lengthLabel.style.transform = `translate(-50%, -50%) rotate(${-rotation}deg)`;
+                
+                // 更新宽度标签位置
+                rectangle.widthLabel.style.left = `${widthLabelX}px`;
+                rectangle.widthLabel.style.top = `${widthLabelY}px`;
+                rectangle.widthLabel.style.transform = `translate(-50%, -50%) rotate(${-rotation}deg)`;
+            }
+            
+            selectRectangle(rectId) {
+                this.clearSelection();
+                
+                const rect = this.rectangles.find(r => r.id === rectId);
+                if (rect) {
+                    rect.element.classList.add('selected');
+                    // 选中时提高z-index，确保在最上层
+                    rect.zIndex = this.zIndexCounter++;
+                    rect.element.style.zIndex = rect.zIndex;
+                    this.selectedRect = rect;
+                }
+            }
+            
+            clearSelection() {
+                if (this.selectedRect) {
+                    this.selectedRect.element.classList.remove('selected');
+                    this.selectedRect = null;
+                }
+            }
+            
+            unmarkPosition(col, row, length, width) {
+                for (let i = row; i < row + width; i++) {
+                    for (let j = col; j < col + length; j++) {
+                        this.usedPositions.delete(`${j},${i}`);
+                    }
+                }
+            }
+            
+            addToRecordTable(length, width) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${this.counter - 1}</td>
+                    <td>${length}</td>
+                    <td>${width}</td>
+                    <td>16 cm²</td>
+                    <td>
+                        <button class="delete-btn" data-id="rect-${this.counter - 1}">删除</button>
+                    </td>
+                `;
+                
+                this.recordBody.appendChild(row);
+                
+                // 添加删除事件
+                row.querySelector('.delete-btn').addEventListener('click', (e) => {
+                    const rectId = e.target.getAttribute('data-id');
+                    this.deleteRectangle(rectId);
+                });
+            }
+            
+            deleteRectangle(rectId) {
+                const index = this.rectangles.findIndex(r => r.id === rectId);
+                if (index !== -1) {
+                    const rect = this.rectangles[index];
+                    // 移除DOM元素
+                    rect.element.remove();
+                    // 从数组中移除
+                    this.rectangles.splice(index, 1);
+                    // 释放位置
+                    this.unmarkPosition(rect.position.col, rect.position.row, rect.length, rect.width);
+                    // 更新表格
+                    this.updateRecordTable();
+                    // 更新统计
+                    this.updateStats();
+                    
+                    // 如果删除了最后一个长方形，隐藏警告
+                    if (this.rectangles.length === 0) {
+                        this.warningShown = false;
+                        this.warningMessage.style.display = 'none';
+                    }
+                }
+            }
+            
+            updateRecordTable() {
+                // 清空表格
+                this.recordBody.innerHTML = '';
+                // 重新添加所有长方形
+                this.rectangles.forEach((rect, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${rect.length}</td>
+                        <td>${rect.width}</td>
+                        <td>16 cm²</td>
+                        <td>
+                            <button class="delete-btn" data-id="${rect.id}">删除</button>
+                        </td>
+                    `;
+                    this.recordBody.appendChild(row);
+                    
+                    // 添加删除事件
+                    row.querySelector('.delete-btn').addEventListener('click', (e) => {
+                        const rectId = e.target.getAttribute('data-id');
+                        this.deleteRectangle(rectId);
+                    });
+                });
+            }
+            
+            updateStats() {
+                this.countElement.textContent = this.rectangles.length;
+                this.totalAreaElement.textContent = this.rectangles.length * 16;
+            }
+            
+            renderGridLabels() {
+                // 清空之前的标签
+                const existingLabels = this.gridContainer.querySelectorAll('.coordinate-label');
+                existingLabels.forEach(label => label.remove());
+                
+                // 渲染坐标标签
+                for (let i = 0; i <= this.maxGrid; i++) {
+                    // 水平坐标
+                    const xLabel = document.createElement('div');
+                    xLabel.className = 'coordinate-label';
+                    xLabel.style.left = `${i * this.gridSize}px`;
+                    xLabel.style.bottom = '-20px';
+                    xLabel.textContent = i;
+                    this.gridContainer.appendChild(xLabel);
+                    
+                    // 垂直坐标
+                    const yLabel = document.createElement('div');
+                    yLabel.className = 'coordinate-label';
+                    yLabel.style.top = `${i * this.gridSize}px`;
+                    yLabel.style.right = '-20px';
+                    yLabel.textContent = i;
+                    this.gridContainer.appendChild(yLabel);
+                }
+            }
+        }
+        
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', () => {
+            const drawer = new RectangleDrawer();
+        });
+    </script>
+</body>
+</html>
